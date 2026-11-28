@@ -4,9 +4,15 @@ services:
   - type: web
     name: airwise-ai
     runtime: node
-    # A persistent disk (below) needs a paid instance. On the free plan, remove the `disk`
-    # block; the SQLite database is then wiped on every deploy or restart.
-    plan: starter
+    # Free plan: the SQLite database lives on the instance's temporary disk, so accounts and
+    # community data reset on every deploy or restart, and the service sleeps when idle.
+    # To keep data: set `plan: starter` (paid), set DATABASE_PATH to /var/data/airwise.db,
+    # and add:
+    #   disk:
+    #     name: airwise-data
+    #     mountPath: /var/data
+    #     sizeGB: 1
+    plan: free
     buildCommand: npm ci --include=dev && npm run build
     startCommand: npm start
     healthCheckPath: /api/v1/cities
@@ -14,15 +20,11 @@ services:
       - key: NODE_VERSION
         value: "24"
       - key: DATABASE_PATH
-        value: /var/data/airwise.db
-      # Your Netlify site, e.g. https://airwise-ai.netlify.app (needed for sign-in and forms).
+        value: server/data/airwise.db
+      # Your Netlify site: https://airwise-ai-4xhu.netlify.app (needed for sign-in and forms).
       - key: ALLOWED_ORIGINS
-        sync: false
+        value: https://airwise-ai-4xhu.netlify.app
       - key: GEMINI_API_KEY
         sync: false
       - key: ADMIN_EMAIL
         sync: false
-    disk:
-      name: airwise-data
-      mountPath: /var/data
-      sizeGB: 1
