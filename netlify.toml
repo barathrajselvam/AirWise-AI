@@ -1,0 +1,16 @@
+# Netlify hosts only the static frontend. The API is a Node server (see render.yaml),
+# so /api calls are proxied to it. Proxying keeps the API on the same origin as the page,
+# which the session cookie and the server's CSRF origin check rely on.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# Replace the host with your API's URL if Render gives the service a different one.
+[[redirects]]
+  from = "/api/*"
+  to = "https://airwise-ai.onrender.com/api/:splat"
+  status = 200
+  force = true

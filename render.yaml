@@ -1,0 +1,28 @@
+# Render Blueprint: runs the AirWise API (and also serves the full app) as one Node process.
+# Deploy: Render dashboard → New → Blueprint → pick this repo.
+services:
+  - type: web
+    name: airwise-ai
+    runtime: node
+    # A persistent disk (below) needs a paid instance. On the free plan, remove the `disk`
+    # block; the SQLite database is then wiped on every deploy or restart.
+    plan: starter
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/v1/cities
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: DATABASE_PATH
+        value: /var/data/airwise.db
+      # Your Netlify site, e.g. https://airwise-ai.netlify.app (needed for sign-in and forms).
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+    disk:
+      name: airwise-data
+      mountPath: /var/data
+      sizeGB: 1
