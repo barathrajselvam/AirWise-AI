@@ -8,9 +8,11 @@
 [build.environment]
   NODE_VERSION = "24"
 
-# Replace the host with your API's URL if Render gives the service a different one.
+# Set this to YOUR API service's URL, copied from the Render dashboard. Never guess it:
+# a *.onrender.com name you don't own may be someone else's server, and /api carries
+# sign-in passwords and household details.
 [[redirects]]
   from = "/api/*"
-  to = "https://airwise-ai.onrender.com/api/:splat"
+  to = "https://REPLACE-WITH-YOUR-RENDER-URL.onrender.com/api/:splat"
   status = 200
   force = true
