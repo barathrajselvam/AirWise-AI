@@ -1,3 +1,7 @@
+/**
+ * Daily planner: combines the exposure, indoor, mobility and sustainability agents with the forecast
+ * to build a timed list of actions (school run, commute, airing the house, outdoor time, errands, cooking).
+ */
 import { bestHour, exposureAgent, indoorAgent, mobilityAgent, sustainabilityAgent } from '../agents/specialists.ts';
 import { localise, type LocalisedRecommendation } from '../agents/orchestrator.ts';
 import type { AgentContext, Recommendation } from '../agents/types.ts';

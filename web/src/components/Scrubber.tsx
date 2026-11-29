@@ -1,3 +1,7 @@
+/**
+ * Forecast scrubber: a native range input over past and forecast hours, so it works with keyboard
+ * and screen readers; it announces the hour and PM2.5 as you move.
+ */
 import { catColor } from '../lib/aqi.ts';
 import { catLabel, formatIst, tr } from '../lib/i18n.ts';
 import type { HourPoint } from '../lib/types.ts';

@@ -25,6 +25,7 @@ export type Profile = z.infer<typeof ProfileSchema>;
 
 export const DEFAULT_PROFILE: Profile = ProfileSchema.parse({});
 
+/** Validates a stored or submitted profile, falling back to the default profile if it is invalid. */
 export function parseProfile(input: unknown): Profile {
   const result = ProfileSchema.safeParse(input ?? {});
   return result.success ? result.data : DEFAULT_PROFILE;

@@ -47,6 +47,7 @@ export const CATEGORIES: ReadonlyArray<{ key: AqiCategory; min: number; max: num
   { key: 'severe', min: 401, max: 500 },
 ];
 
+/** CPCB sub-index for one pollutant: linear interpolation within its breakpoint band. */
 export function subIndex(pollutant: Pollutant, concentration: number): number {
   if (!Number.isFinite(concentration) || concentration < 0) {
     throw new RangeError(`Invalid concentration for ${pollutant}: ${concentration}`);
@@ -68,6 +69,7 @@ export function subIndex(pollutant: Pollutant, concentration: number): number {
   return 500;
 }
 
+/** Maps an AQI value to its CPCB category. */
 export function categoryFor(aqi: number): AqiCategory {
   return (CATEGORIES.find((c) => aqi <= c.max) ?? CATEGORIES[CATEGORIES.length - 1]!).key;
 }
@@ -84,6 +86,10 @@ export interface AqiResult {
 /** Averaged concentrations; a missing pollutant must be undefined/null, never zero. */
 export type Concentrations = Partial<Record<Pollutant, number | null>>;
 
+/**
+ * Overall CPCB AQI: the highest sub-index. Valid only with at least three pollutants,
+ * including PM2.5 or PM10; otherwise returns null with the reason.
+ */
 export function computeAqi(concentrations: Concentrations): AqiResult {
   const subIndices: Partial<Record<Pollutant, number>> = {};
   for (const [key, value] of Object.entries(concentrations) as Array<[Pollutant, number | null | undefined]>) {

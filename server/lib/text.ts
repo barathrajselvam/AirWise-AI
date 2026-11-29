@@ -1,3 +1,4 @@
+/** Bilingual text helpers for the server: English/Hindi pairs, AQI category labels and IST time formatting. */
 import type { AqiCategory } from './aqi.ts';
 
 export type Lang = 'en' | 'hi';
@@ -49,6 +50,7 @@ export function istHour(iso: string): number {
   return d.getUTCHours();
 }
 
+/** Formats a timestamp as HH:MM in IST (UTC+5:30), independent of the server's time zone. */
 export function formatIstTime(iso: string): string {
   const d = new Date(new Date(iso).getTime() + 5.5 * 3600 * 1000);
   return `${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')}`;

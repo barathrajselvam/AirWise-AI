@@ -1,3 +1,7 @@
+/**
+ * App shell: top bar (city, language, alerts, account), main navigation, hash-based routing,
+ * and background refresh of air data and notifications.
+ */
 import { useEffect, useState } from 'preact/hooks';
 import { CityPicker } from './components/CityPicker.tsx';
 import { Icon, Logo, type IconName } from './components/Icon.tsx';
@@ -5,7 +9,8 @@ import { api } from './lib/api.ts';
 import { tr, type MsgKey } from './lib/i18n.ts';
 import { cities, cityId, household, lang, loadEnvironment, loadSession, local, toast, unread, user } from './lib/store.ts';
 import type { City } from './lib/types.ts';
-import { Account, Alerts } from './screens/Account.tsx';
+import { Account } from './screens/Account.tsx';
+import { Alerts } from './screens/Alerts.tsx';
 import { Admin } from './screens/Admin.tsx';
 import { Ask } from './screens/Ask.tsx';
 import { Community } from './screens/Community.tsx';
@@ -80,6 +85,7 @@ function useNotifications() {
   }, [user.value?.id, household.value?.cityId]);
 }
 
+/** Root component. Navigation uses the URL hash, so the app works from any static host. */
 export function App() {
   const route = useHashRoute();
   useNotifications();

@@ -40,6 +40,7 @@ type FetchLike = typeof fetch;
 
 let lastNominatim = 0;
 
+/** Finds a place in India with Nominatim, spacing requests at least 1.1 s apart as its usage policy requires. */
 export async function geocode(query: string, fetchImpl: FetchLike = fetch): Promise<Place | null> {
   const wait = lastNominatim + 1100 - Date.now();
   if (wait > 0) await new Promise((r) => setTimeout(r, wait));
@@ -80,6 +81,7 @@ const NOTES: Record<TravelMode, string> = {
   cycle: 'No emissions and fast for short trips. Heavy breathing in smog.',
 };
 
+/** Builds the per-mode comparison (time, CO₂e, cost, exposure) from routed or estimated distances. */
 export function compareModes(
   from: Place,
   to: Place,
@@ -138,6 +140,7 @@ export function compareModes(
   };
 }
 
+/** Geocodes both places, routes each mode with OSRM where available, and compares the options. */
 export async function routeComparison(
   fromQuery: string,
   toQuery: string,
@@ -156,6 +159,7 @@ export async function routeComparison(
   return compareModes(from, to, Object.fromEntries(entries), outdoorPm25, severe, usualMode);
 }
 
+/** Straight-line distance between two points in km, used when no route is available. */
 export function haversineKm(a: Place, b: Place): number {
   const R = 6371;
   const dLat = ((b.lat - a.lat) * Math.PI) / 180;

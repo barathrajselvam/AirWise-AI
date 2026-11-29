@@ -1,3 +1,8 @@
+/**
+ * Assistant orchestrator: routes a question to the specialist agents it needs, merges their
+ * findings, lets Gemini phrase the answer from that evidence only, then runs the safety check.
+ * If Gemini is missing, fails or produces an unsafe draft, the rules-based answer is used instead.
+ */
 import type { Lang } from '../lib/text.ts';
 import type { ChatTurn, LlmClient } from './llm.ts';
 import { classifyIntent, ROUTES, type Intent } from './router.ts';
@@ -59,6 +64,7 @@ export interface AssistantAnswer {
   latencyMs: number;
 }
 
+/** Picks the requested language from a bilingual recommendation. */
 export function localise(rec: Recommendation, lang: Lang): LocalisedRecommendation {
   return {
     id: rec.id,
@@ -107,6 +113,10 @@ function composeFromFindings(findings: AgentFinding[], lang: Lang): string {
   return [...new Set([...(missing ? [missing.summary[lang]] : []), ...lines])].slice(0, 3).join('\n\n');
 }
 
+/**
+ * Answers one assistant question: route → run agents → merge evidence → compose (Gemini or rules) → safety check.
+ * Returns the answer with its agent trace, evidence, limitations and timing.
+ */
 export async function ask(input: AskInput, deps: OrchestratorDeps): Promise<AssistantAnswer> {
   const started = performance.now();
   const steps: AssistantStep[] = [];

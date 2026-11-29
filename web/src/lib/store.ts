@@ -1,3 +1,7 @@
+/**
+ * Global app state as Preact signals (language, city, session, air data, toasts), with
+ * per-browser preferences kept in localStorage.
+ */
 import { computed, effect, signal } from '@preact/signals';
 import { api } from './api.ts';
 import type { City, EnvironmentSnapshot, HouseholdView, Profile, SessionUser } from './types.ts';
@@ -61,6 +65,7 @@ effect(() => local.set('lang', lang.value));
 effect(() => local.set('city', cityId.value));
 effect(() => local.set('cityCache', cityCache.value));
 
+/** Caches a picked city's details so its name shows instantly on later visits. */
 export function rememberCity(city: City): void {
   const { id, name, name_hi, state, state_hi, population } = city;
   // Keep the cache small: the current city plus the 20 most recent picks.
@@ -68,6 +73,7 @@ export function rememberCity(city: City): void {
   cityCache.value = Object.fromEntries(entries);
 }
 
+/** Display name for a city id in the current language. */
 export function cityLabel(id: string): string {
   const c = cityCache.value[id] ?? cities.value.find((x) => x.id === id);
   if (!c) return id.startsWith('gn-') ? '…' : id;
@@ -90,12 +96,14 @@ effect(() => {
 });
 
 let toastTimer: ReturnType<typeof setTimeout> | undefined;
+/** Shows a short status message that disappears after about 3 seconds. */
 export function showToast(message: string): void {
   toast.value = message;
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => (toast.value = null), 3200);
 }
 
+/** Loads the signed-in user and household, and applies their city and language. */
 export async function loadSession(): Promise<void> {
   const me = await api<{ user: SessionUser | null; household: HouseholdView | null }>('/users/me');
   user.value = me.user;
@@ -105,6 +113,7 @@ export async function loadSession(): Promise<void> {
 }
 
 let envController: AbortController | undefined;
+/** Loads air data for the selected city, cancelling any request still in flight. */
 export async function loadEnvironment(): Promise<void> {
   envController?.abort();
   envController = new AbortController();

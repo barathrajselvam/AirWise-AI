@@ -1,9 +1,13 @@
+/**
+ * Home air screen: the windows open/closed trade-off, indoor vs outdoor PM2.5, indoor source checks,
+ * manual readings, connected sensors and the purifier filter reminder.
+ */
 import { useEffect, useState } from 'preact/hooks';
 import { RecList } from '../components/RecList.tsx';
 import { WindowViz } from '../components/WindowViz.tsx';
 import { api, errorText } from '../lib/api.ts';
 import { catColor, hazeLevel, pm25Category } from '../lib/aqi.ts';
-import { catLabel, formatIst, tr } from '../lib/i18n.ts';
+import { catLabel, formatIst, L, tr } from '../lib/i18n.ts';
 import { cityId, env, lang, profilePayload, showToast, user } from '../lib/store.ts';
 import type { AqiCategory, IndoorReading, LocalisedRecommendation } from '../lib/types.ts';
 
@@ -22,8 +26,6 @@ interface Sensor {
   room: string;
   created_at: string;
 }
-
-const L = (en: string, hi: string) => (lang.value === 'hi' ? hi : en);
 
 export function Home() {
   const [guidance, setGuidance] = useState<Guidance | null>(null);
@@ -102,8 +104,8 @@ function Compare({ guidance }: { guidance: Guidance | null }) {
   const row = (label: string, v: number | null, note?: string) => {
     const cat = v === null ? null : pm25Category(v);
     return (
-      <div class="meter" style={{ gap: '4px' }}>
-        <span class="row" style={{ justifyContent: 'space-between' }}>
+      <div class="meter gap-xs">
+        <span class="row row-between">
           <strong>{label}</strong>
           <span>{v === null ? tr('no_indoor') : `${v} µg/m³`}</span>
         </span>
@@ -191,7 +193,7 @@ function Sensors() {
       {sensors.length > 0 && (
         <ul class="list">
           {sensors.map((s) => (
-            <li key={s.id} class="row" style={{ justifyContent: 'space-between' }}>
+            <li key={s.id} class="row row-between">
               <span>
                 <strong>{s.name}</strong> <span class="muted small">{s.room}</span>
               </span>
@@ -242,8 +244,8 @@ function Sensors() {
       {token && (
         <div class="notice" role="status">
           <p>{tr('sensor_token_once')}</p>
-          <code style={{ wordBreak: 'break-all' }}>{token}</code>
-          <p class="xs" style={{ marginTop: '6px' }}>
+          <code class="break-all">{token}</code>
+          <p class="xs mt-sm">
             POST /api/v1/indoor/sensor-readings, header Authorization: Bearer &lt;token&gt;, body {'{"pm25": 42, "co2": 800, "humidity": 55}'}
           </p>
         </div>

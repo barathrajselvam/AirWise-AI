@@ -390,6 +390,58 @@ main {
   flex-wrap: wrap;
   align-items: center;
 }
+/* A .row whose items sit at opposite ends, e.g. a label and its value. */
+.row-between {
+  justify-content: space-between;
+}
+/* Tighter vertical rhythm for compact stacks such as meters. */
+.gap-xs {
+  gap: 4px;
+}
+.mt-xs {
+  margin-top: 4px;
+}
+.mt-sm {
+  margin-top: 6px;
+}
+.m-0 {
+  margin: 0;
+}
+/* Bulleted lists inside panels: keep the bullets inside the panel's padding. */
+.bullets {
+  padding-left: 1.2em;
+}
+/* Long unbroken strings such as tokens must wrap instead of overflowing on phones. */
+.break-all {
+  word-break: break-all;
+}
+/* Codes people read out or type (invite codes) are easier to read with extra letter spacing. */
+.code-text {
+  letter-spacing: 0.12em;
+}
+/* Already-read notifications stay visible but recede. */
+.is-read {
+  opacity: 0.7;
+}
+/* Lets a wrapper carry a key without adding a box to the layout. */
+.contents {
+  display: contents;
+}
+/* A section heading sized between body text and a page heading. */
+.h-sub {
+  font-size: var(--t-md);
+}
+
+/* Narrower page widths for single-column screens, which read better at a shorter line length. */
+.page.page-sm {
+  max-width: 520px;
+}
+.page.page-md {
+  max-width: 720px;
+}
+.page.page-lg {
+  max-width: 820px;
+}
 
 .btn {
   display: inline-flex;
@@ -1220,6 +1272,16 @@ th {
   animation: shimmer 1.4s linear infinite;
   border-radius: var(--r-control);
   min-height: 20px;
+}
+/* Placeholder sizes while content loads, roughly matching what replaces them. */
+.skeleton-row {
+  height: 72px;
+}
+.skeleton-card {
+  height: 120px;
+}
+.skeleton-block {
+  height: 210px;
 }
 @keyframes shimmer {
   to {

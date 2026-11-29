@@ -1,3 +1,4 @@
+/** Types shared by the agents and the orchestrator: agent names, findings, evidence and recommendations. */
 import type { EnvironmentSnapshot } from '../lib/environment.ts';
 import type { ImpactResult } from '../lib/impact.ts';
 import type { Profile } from '../lib/profile.ts';

@@ -1,3 +1,4 @@
+/** A jar that fills with bubbles as estimated CO₂e savings grow, against a 50 kg monthly goal line. */
 import { useEffect, useRef, useState } from 'preact/hooks';
 
 /** Counts up to the new value so a logged action visibly adds to the total. */

@@ -65,6 +65,10 @@ function round(n: number, digits = 2): number {
   return Math.round(n * f) / f;
 }
 
+/**
+ * Estimates CO₂e and money saved for one logged action, returning the method, factors,
+ * sources and uncertainty so every number can be checked.
+ */
 export function calculateImpact(action: ImpactAction, now: Date = new Date()): ImpactResult {
   const base = { actionKey: action.key, inputs: action, methodVersion: IMPACT_METHOD_VERSION, calculatedAt: now.toISOString(), units: { co2e: 'kg CO2e', savings: 'INR' } as const };
 

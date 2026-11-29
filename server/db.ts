@@ -1,3 +1,7 @@
+/**
+ * SQLite schema and connection (node:sqlite, no external database server).
+ * The schema is created on startup; pilot cities are seeded once.
+ */
 import { DatabaseSync } from 'node:sqlite';
 import { mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
@@ -192,6 +196,7 @@ const CITY_COLUMNS: Array<[string, string]> = [
   ['source', "TEXT NOT NULL DEFAULT 'seed'"],
 ];
 
+/** Opens (or creates) the database, applies the schema and any new columns, and seeds the pilot cities. */
 export function openDatabase(path: string): Db {
   if (path !== ':memory:') mkdirSync(dirname(path), { recursive: true });
   const db = new DatabaseSync(path);
@@ -211,6 +216,7 @@ export function openDatabase(path: string): Db {
   return db;
 }
 
+/** Records an administrative or security-relevant action in the audit log. */
 export function audit(db: Db, actorId: number | null, action: string, resource: string, detail = ''): void {
   db.prepare('INSERT INTO audit_logs (actor_id, action, resource, detail) VALUES (?, ?, ?, ?)').run(
     actorId,

@@ -12,6 +12,7 @@ export interface AppConfig {
   allowedOrigins: string[];
 }
 
+/** Reads configuration from environment variables, with safe defaults for local development. */
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
   return {
     port: Number(env.PORT ?? 8787),

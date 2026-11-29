@@ -1,3 +1,7 @@
+/**
+ * Community routes: groups, membership, pollution reports with coordinator moderation, and activities.
+ * Reports are returned without the reporter's identity.
+ */
 import { Hono } from 'hono';
 import { z } from 'zod';
 import { audit, type Db } from '../db.ts';

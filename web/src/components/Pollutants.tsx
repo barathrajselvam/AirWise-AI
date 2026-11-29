@@ -1,3 +1,4 @@
+/** Pollutant list: level bars for each pollutant, with what it is and where it comes from on selection. */
 import { useState } from 'preact/hooks';
 import { catColor, categoryOf, POLLUTANT_ABOUT, POLLUTANT_NAME } from '../lib/aqi.ts';
 import { tr } from '../lib/i18n.ts';
@@ -33,7 +34,7 @@ export function Pollutants({ items, dominant }: { items: PollutantReading[]; dom
             {expanded && (
               <div id={`pol-${p.key}`} class="pollutant-detail">
                 <p>{POLLUTANT_ABOUT[p.key][lang.value]}</p>
-                <p class="xs muted" style={{ marginTop: '4px' }}>
+                <p class="xs muted mt-xs">
                   {p.averaging === '24h' ? tr('avg_24h') : tr('avg_8h')}
                   {p.subIndex !== null ? `, ${tr('sub_index')} ${p.subIndex}` : ''}
                   {p.latest !== null ? `. ${lang.value === 'hi' ? 'पिछला घंटा' : 'Latest hour'}: ${p.latest} ${p.unit}` : ''}

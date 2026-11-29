@@ -1,3 +1,4 @@
+/** Typed fetch wrapper for the /api/v1 endpoints. Errors become `ApiError` with a user-readable message. */
 export class ApiError extends Error {
   readonly status: number;
   constructor(status: number, message: string) {
@@ -8,6 +9,7 @@ export class ApiError extends Error {
 
 type Method = 'GET' | 'POST' | 'PATCH' | 'PUT' | 'DELETE';
 
+/** Calls an /api/v1 endpoint with the session cookie and returns the parsed JSON, or throws ApiError. */
 export async function api<T>(path: string, method: Method = 'GET', payload?: unknown, signal?: AbortSignal): Promise<T> {
   const res = await fetch(`/api/v1${path}`, {
     method,

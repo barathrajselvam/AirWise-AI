@@ -1,3 +1,7 @@
+/**
+ * Intent router: classifies a question with keyword patterns (English, Hinglish and Hindi)
+ * and maps each intent to the specialist agents it needs.
+ */
 import type { AgentName } from './types.ts';
 
 export type Intent =
@@ -23,6 +27,7 @@ const PATTERNS: Array<[Intent, RegExp]> = [
   ['causes', /\b(why|cause\w*|reason|source\w*|stubble|parali|contribut\w*)\b|क्यों|कारण|पराली|स्रोत/i],
 ];
 
+/** Returns the first matching intent. Medical is checked first so health questions always get the medical note. */
 export function classifyIntent(message: string): Intent {
   for (const [intent, pattern] of PATTERNS) if (pattern.test(message)) return intent;
   return 'general';

@@ -1,9 +1,10 @@
+/**
+ * Household routine form (who lives there, commute, schedule, budget, cooking fuel, heating) used to
+ * personalise plans and answers. Asks only whether someone is sensitive to smog, never for diagnoses.
+ */
 import { useState } from 'preact/hooks';
-import { modeLabel, tr } from '../lib/i18n.ts';
-import { lang } from '../lib/store.ts';
+import { L, modeLabel, tr } from '../lib/i18n.ts';
 import type { Profile } from '../lib/types.ts';
-
-const L = (en: string, hi: string) => (lang.value === 'hi' ? hi : en);
 
 interface Props {
   value: Profile;

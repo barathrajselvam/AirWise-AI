@@ -1,3 +1,7 @@
+/**
+ * Core feature routes: cities, current environment, the assistant, the daily planner, indoor guidance,
+ * readings and sensors, purifier filters, route comparison and impact logging.
+ */
 import { Hono } from 'hono';
 import { z } from 'zod';
 import { ask, localise } from '../agents/orchestrator.ts';

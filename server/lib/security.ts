@@ -1,15 +1,21 @@
+/**
+ * Security primitives: scrypt password hashing, random tokens, SHA-256 hashing of stored
+ * tokens, invite codes and an in-memory rate limiter.
+ */
 import { createHash, randomBytes, scrypt, timingSafeEqual } from 'node:crypto';
 import { promisify } from 'node:util';
 
 const scryptAsync = promisify(scrypt) as (pw: string, salt: Buffer, keylen: number, opts: { N: number; r: number; p: number }) => Promise<Buffer>;
 const SCRYPT = { N: 16384, r: 8, p: 1 };
 
+/** Hashes a password with scrypt and a random salt, stored as "scrypt$salt$key". */
 export async function hashPassword(password: string): Promise<string> {
   const salt = randomBytes(16);
   const key = await scryptAsync(password, salt, 64, SCRYPT);
   return `scrypt$${salt.toString('base64')}$${key.toString('base64')}`;
 }
 
+/** Checks a password against a stored hash using a constant-time comparison. */
 export async function verifyPassword(password: string, stored: string): Promise<boolean> {
   const [scheme, saltB64, keyB64] = stored.split('$');
   if (scheme !== 'scrypt' || !saltB64 || !keyB64) return false;

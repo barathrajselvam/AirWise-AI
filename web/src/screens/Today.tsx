@@ -1,3 +1,7 @@
+/**
+ * Today screen: the current AQI with its category and data quality, a 24-hour forecast scrubber,
+ * the top actions for today, and a pollutant and weather breakdown.
+ */
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { Pollutants } from '../components/Pollutants.tsx';
 import { RecList } from '../components/RecList.tsx';
@@ -121,7 +125,7 @@ export function Today() {
               </a>
               . {dq.coverage}. {snapshot.aqi.methodology.name} ({snapshot.aqi.methodology.version}).
             </p>
-            <ul style={{ margin: 0, paddingLeft: '1.2em' }}>
+            <ul class="m-0 bullets">
               {dq.limitations.map((l) => (
                 <li key={l}>{l}</li>
               ))}
@@ -142,8 +146,8 @@ export function Today() {
               </div>
             ) : (
               <div class="panel" aria-busy="true">
-                <div class="skeleton" style={{ height: '64px' }} />
-                <div class="skeleton" style={{ height: '64px' }} />
+                <div class="skeleton skeleton-row" />
+                <div class="skeleton skeleton-row" />
               </div>
             )}
             <a class="btn" href="#/ask">

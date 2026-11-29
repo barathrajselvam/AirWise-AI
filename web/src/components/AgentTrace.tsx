@@ -1,3 +1,4 @@
+/** Shows which specialist agents handled a question, in order, with their status and timing. */
 import { useEffect, useState } from 'preact/hooks';
 import { lang } from '../lib/store.ts';
 import type { AssistantStep } from '../lib/types.ts';
@@ -47,7 +48,7 @@ export function AgentTrace({ steps, pending }: { steps: AssistantStep[] | null; 
       {order.map((s, i) => {
         const state = pending ? 'running' : i < lit ? (s.status === 'revised' ? 'revised' : 'done') : 'idle';
         return (
-          <span key={`${s.agent}-${i}`} style={{ display: 'contents' }}>
+          <span key={`${s.agent}-${i}`} class="contents">
             {i > 0 && <span class="trace-link" aria-hidden="true" />}
             <span class="trace-node" data-state={state}>
               {NAMES[s.agent][lang.value]}

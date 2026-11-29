@@ -1,3 +1,4 @@
+/** List of recommendations, each with why it helps, its trade-off, and estimated impact pills. */
 import { Icon, type IconName } from './Icon.tsx';
 import type { LocalisedRecommendation } from '../lib/types.ts';
 import type { ComponentChildren } from 'preact';

@@ -22,6 +22,7 @@ export interface InputCheck {
   medical: boolean;
 }
 
+/** Flags likely prompt-injection text and medical questions before any agent runs. */
 export function checkInput(message: string, intent: string): InputCheck {
   return { injectionSuspected: INJECTION.test(message), medical: intent === 'medical' };
 }

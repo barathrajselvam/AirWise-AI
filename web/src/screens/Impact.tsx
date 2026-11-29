@@ -1,8 +1,12 @@
+/**
+ * Impact screen: log cleaner actions and see the estimated CO₂e and money saved, with the method,
+ * factors and uncertainty for every estimate. These are climate estimates, not a change in local AQI.
+ */
 import { useEffect, useState } from 'preact/hooks';
 import { ImpactJar, useCountUp } from '../components/ImpactJar.tsx';
 import { RecList } from '../components/RecList.tsx';
 import { api, errorText } from '../lib/api.ts';
-import { modeLabel, tr } from '../lib/i18n.ts';
+import { L, modeLabel, tr } from '../lib/i18n.ts';
 import { lang, profile, profilePayload, user } from '../lib/store.ts';
 import type { ImpactAction, ImpactResult, LocalisedRecommendation, TravelMode } from '../lib/types.ts';
 
@@ -12,7 +16,6 @@ interface Summary {
   note: string;
 }
 
-const L = (en: string, hi: string) => (lang.value === 'hi' ? hi : en);
 const ACTION_NAME: Record<ImpactAction['key'], [string, string]> = {
   switch_trip: ['Took a cleaner mode', 'साफ़ साधन से सफ़र'],
   carpool: ['Shared a car', 'कार साझा की'],
@@ -84,7 +87,7 @@ export function Impact() {
               <ul class="list">
                 {summary.actions.slice(0, 20).map((a) => (
                   <li key={a.id}>
-                    <span class="row" style={{ justifyContent: 'space-between' }}>
+                    <span class="row row-between">
                       <strong>{ACTION_NAME[a.actionKey][lang.value === 'hi' ? 1 : 0]}</strong>
                       <span class="small">{a.co2eKg === null ? L('Not quantified', 'गिना नहीं गया') : `${a.co2eKg} kg CO₂e`}</span>
                     </span>

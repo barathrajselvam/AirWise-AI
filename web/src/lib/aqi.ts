@@ -1,9 +1,11 @@
+/** Frontend AQI helpers: category order, colours and the haze level used by the skyline animation. */
 import type { AqiCategory, Pollutant } from './types.ts';
 
 export const CATEGORY_ORDER: AqiCategory[] = ['good', 'satisfactory', 'moderate', 'poor', 'very_poor', 'severe'];
 
 export const catColor = (c: AqiCategory | null | undefined): string => (c ? `var(--aqi-${c})` : 'var(--line)');
 
+/** Maps an index value to its CPCB category (same bands as the server). */
 export function categoryOf(index: number): AqiCategory {
   if (index <= 50) return 'good';
   if (index <= 100) return 'satisfactory';

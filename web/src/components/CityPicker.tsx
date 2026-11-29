@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { api } from '../lib/api.ts';
 import { cities, cityLabel, lang, rememberCity } from '../lib/store.ts';
 import type { City } from '../lib/types.ts';
+import { L } from '../lib/i18n.ts';
 
 interface Props {
   id: string;
@@ -12,7 +13,6 @@ interface Props {
   hideLabel?: boolean;
 }
 
-const L = (en: string, hi: string) => (lang.value === 'hi' ? hi : en);
 const formatPop = (n: number | null | undefined) =>
   n ? new Intl.NumberFormat(lang.value === 'hi' ? 'hi-IN' : 'en-IN', { notation: 'compact', maximumFractionDigits: 1 }).format(n) : null;
 

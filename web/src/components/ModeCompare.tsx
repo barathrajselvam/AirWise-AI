@@ -1,3 +1,4 @@
+/** Table comparing travel modes by time, CO₂e and cost, and smog breathed, highlighting today's best pick. */
 import { modeLabel, tr } from '../lib/i18n.ts';
 import type { ModeOption } from '../lib/types.ts';
 

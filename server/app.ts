@@ -1,3 +1,7 @@
+/**
+ * Builds the Hono app: security headers and CSP, session loading, CSRF and body-size guards,
+ * rate limiting, the /api/v1 routes and JSON error handling. Dependencies are injected so tests run offline.
+ */
 import { Hono } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
 import { getCookie } from 'hono/cookie';
@@ -23,6 +27,7 @@ export interface CreateAppOptions {
   fetchImpl?: typeof fetch;
 }
 
+/** Creates the app and its dependencies. Pass `provider`, `llm` or `fetchImpl` to replace network services in tests. */
 export function createApp(opts: CreateAppOptions): { app: Hono<AppEnv>; deps: Deps } {
   const fetchImpl = opts.fetchImpl ?? fetch;
   const deps: Deps = {

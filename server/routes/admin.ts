@@ -1,3 +1,4 @@
+/** Admin routes. Every handler requires the admin role, and changes are written to the audit log. */
 import { Hono } from 'hono';
 import { z } from 'zod';
 import { audit } from '../db.ts';

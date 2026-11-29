@@ -1,3 +1,7 @@
+/**
+ * Air quality and weather for a city: fetches Open-Meteo data, computes the CPCB AQI, marks
+ * freshness and confidence, and caches snapshots per city for 15 minutes (merging duplicate requests).
+ */
 import { computeAqi, categoryFor, subIndex, windowMean, METHODOLOGY, type AqiCategory, type AqiResult, type Pollutant } from './aqi.ts';
 
 export interface City {

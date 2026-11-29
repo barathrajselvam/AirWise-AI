@@ -1,3 +1,7 @@
+/**
+ * Server entry point: opens the database, builds the app and starts listening on PORT.
+ * In production it also serves the built frontend from ./dist, so one process runs the whole app.
+ */
 import { serve } from '@hono/node-server';
 import { serveStatic } from '@hono/node-server/serve-static';
 import { createApp } from './app.ts';

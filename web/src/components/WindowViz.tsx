@@ -1,3 +1,7 @@
+/**
+ * Window visualisation: shows smog and cooking-fume particles moving in or out as windows are
+ * opened or closed, so the ventilation trade-off is easy to see.
+ */
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { tr } from '../lib/i18n.ts';
 import { lang } from '../lib/store.ts';

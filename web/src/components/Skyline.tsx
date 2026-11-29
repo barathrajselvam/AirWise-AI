@@ -1,3 +1,4 @@
+/** Animated city skyline whose haze, sky colour and sun reflect how polluted the air is. */
 import { useEffect, useMemo, useState } from 'preact/hooks';
 
 /** Linear blend between two hex colours. */

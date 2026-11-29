@@ -1,3 +1,10 @@
+/**
+ * Interface text in English and Hindi.
+ *
+ * - `tr(key)` looks up shared, reusable strings from the dictionaries below.
+ * - `L(en, hi)` is for one-off text that only one component uses, so it stays next to its markup.
+ * Both read the `lang` signal, so components re-render automatically when the language changes.
+ */
 import { lang } from './store.ts';
 import type { AqiCategory } from './types.ts';
 
@@ -355,10 +362,15 @@ const hi: Record<MsgKey, string> = {
   guest_profile_note: 'आप साइन इन नहीं हैं। ये जानकारी इसी ब्राउज़र में रहती है।',
 };
 
+/** Returns the dictionary string for `key` in the current language. */
 export function tr(key: MsgKey): string {
   return lang.value === 'hi' ? hi[key] : en[key];
 }
 
+/** Picks the English or Hindi version of a one-off piece of text for the current language. */
+export const L = (en: string, hi: string): string => (lang.value === 'hi' ? hi : en);
+
+/** CPCB AQI category names, plus a plain-language meaning shown under the AQI number. */
 export const CATEGORY_TEXT: Record<AqiCategory, { en: string; hi: string; plain: { en: string; hi: string } }> = {
   good: { en: 'Good', hi: 'अच्छा', plain: { en: 'Clear air. A good day to be outside.', hi: 'साफ़ हवा। बाहर रहने के लिए अच्छा दिन।' } },
   satisfactory: { en: 'Satisfactory', hi: 'संतोषजनक', plain: { en: 'Mostly fine. Sensitive people may notice it.', hi: 'ज़्यादातर ठीक। संवेदनशील लोगों को महसूस हो सकता है।' } },
@@ -370,6 +382,7 @@ export const CATEGORY_TEXT: Record<AqiCategory, { en: string; hi: string; plain:
 
 export const catLabel = (c: AqiCategory) => CATEGORY_TEXT[c][lang.value];
 
+/** Display names for travel modes (keys match the server's `TravelMode`). */
 export const MODE_LABEL: Record<string, { en: string; hi: string }> = {
   car: { en: 'Car', hi: 'कार' },
   two_wheeler: { en: 'Two-wheeler', hi: 'दोपहिया' },
@@ -382,6 +395,7 @@ export const MODE_LABEL: Record<string, { en: string; hi: string }> = {
 };
 export const modeLabel = (m: string) => MODE_LABEL[m]?.[lang.value] ?? m;
 
+/** Formats an ISO timestamp as Indian Standard Time, e.g. "21:30" or "28 Nov, 21:30". */
 export function formatIst(iso: string | null, withDate = false): string {
   if (!iso) return '—';
   return new Intl.DateTimeFormat(lang.value === 'hi' ? 'hi-IN' : 'en-IN', {

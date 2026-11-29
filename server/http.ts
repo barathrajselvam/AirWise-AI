@@ -1,3 +1,7 @@
+/**
+ * Shared request helpers for route handlers: typed errors, validated JSON bodies, auth and role checks,
+ * rate limiting and city lookup.
+ */
 import type { Context, MiddlewareHandler } from 'hono';
 import { HTTPException } from 'hono/http-exception';
 import type { z } from 'zod';
@@ -30,10 +34,12 @@ export interface Deps {
 export type AppEnv = { Variables: { user: SessionUser | null; deps: Deps; clientIp: string } };
 export type Ctx = Context<AppEnv>;
 
+/** Stops the request with an HTTP error whose message is safe to show to users. */
 export function fail(status: 400 | 401 | 403 | 404 | 409 | 429 | 502 | 503, message: string): never {
   throw new HTTPException(status, { message });
 }
 
+/** Parses the JSON body and validates it with a zod schema; responds 400 with the first problem if invalid. */
 export async function body<S extends z.ZodType>(c: Ctx, schema: S): Promise<z.infer<S>> {
   let raw: unknown;
   try {
@@ -49,18 +55,21 @@ export async function body<S extends z.ZodType>(c: Ctx, schema: S): Promise<z.in
   return parsed.data;
 }
 
+/** Returns the signed-in user, or responds 401. */
 export function requireUser(c: Ctx): SessionUser {
   const user = c.get('user');
   if (!user) fail(401, 'Sign in to use this feature.');
   return user;
 }
 
+/** Returns the signed-in user if they have one of `roles`, or responds 403. */
 export function requireRole(c: Ctx, ...roles: SessionUser['role'][]): SessionUser {
   const user = requireUser(c);
   if (!roles.includes(user.role)) fail(403, 'You do not have permission to do this.');
   return user;
 }
 
+/** Middleware that limits requests per client IP for one scope, responding 429 with Retry-After. */
 export function rateLimit(pick: (d: Deps) => RateLimiter, scope: string): MiddlewareHandler<AppEnv> {
   return async (c, next) => {
     const wait = pick(c.get('deps')).check(`${scope}:${c.get('clientIp')}`);

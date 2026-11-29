@@ -1,3 +1,7 @@
+/**
+ * My day screen: a timeline of actions timed to the cleanest forecast hours, with accept / not for me /
+ * log-done controls, the household routine form, and the travel comparison.
+ */
 import { useEffect, useState } from 'preact/hooks';
 import { ModeCompare } from '../components/ModeCompare.tsx';
 import { ProfileForm } from '../components/ProfileForm.tsx';
@@ -74,7 +78,7 @@ export function Day() {
         <section class="section" aria-label={tr('day_title')}>
           {error && <p class="error">{error}</p>}
           {plan && <p class="panel-quiet">{plan.briefing}</p>}
-          {!plan && !error && <div class="skeleton" style={{ height: '220px' }} aria-busy="true" />}
+          {!plan && !error && <div class="skeleton skeleton-block" aria-busy="true" />}
           {plan && (
             <ol class="timeline">
               {plan.items.map((item) => {
@@ -121,7 +125,7 @@ export function Day() {
             </ol>
           )}
           {plan && (
-            <ul class="xs muted" style={{ margin: 0, paddingLeft: '1.2em' }}>
+            <ul class="xs muted m-0 bullets">
               {plan.limitations.map((l) => (
                 <li key={l}>{l}</li>
               ))}
@@ -219,7 +223,7 @@ function TravelCompare() {
           <ModeCompare key={`${result.from.name}-${result.to.name}`} options={result.options} />
           <details>
             <summary>{tr('how_calc')}</summary>
-            <ul class="small" style={{ paddingLeft: '1.2em' }}>
+            <ul class="small bullets">
               {[...result.methodology, ...result.limitations].map((m) => (
                 <li key={m}>{m}</li>
               ))}

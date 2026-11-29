@@ -1,3 +1,7 @@
+/**
+ * Account routes: register, sign in and out, profile, data export and deletion, households and invites.
+ * Session tokens are stored only as SHA-256 hashes; the cookie is HttpOnly and SameSite=Lax.
+ */
 import { Hono } from 'hono';
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
 import { z } from 'zod';
@@ -13,6 +17,7 @@ const Email = z.string().trim().toLowerCase().email().max(200);
 const Password = z.string().min(10, 'must be at least 10 characters').max(200);
 const Name = z.string().trim().min(1).max(80);
 
+/** Looks up the user for a session cookie by its SHA-256 hash; returns null if missing or expired. */
 export function loadSessionUser(db: Db, token: string | undefined): SessionUser | null {
   if (!token) return null;
   const row = db
@@ -46,6 +51,7 @@ export interface HouseholdView {
   members: Array<{ id: number; name: string; role: 'admin' | 'member' }>;
 }
 
+/** Returns the household a user belongs to, with its profile, or null. */
 export function householdFor(db: Db, userId: number): HouseholdView | null {
   const row = db
     .prepare(

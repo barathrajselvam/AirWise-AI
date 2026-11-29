@@ -1,3 +1,7 @@
+/**
+ * Ask screen: chat with the assistant. Each answer shows its safety check, which engine answered,
+ * the specialist agents that ran, and the evidence behind it.
+ */
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { AgentTrace } from '../components/AgentTrace.tsx';
 import { RecList } from '../components/RecList.tsx';
@@ -52,7 +56,7 @@ export function Ask() {
   };
 
   return (
-    <div class="page" style={{ maxWidth: '820px' }}>
+    <div class="page page-lg">
       <header class="page-head">
         <h1 tabIndex={-1}>{tr('ask_title')}</h1>
         <p>{tr('ask_intro')}</p>
@@ -60,7 +64,7 @@ export function Ask() {
 
       {turns.length === 0 && (
         <section class="section" aria-labelledby="examples">
-          <h2 id="examples" class="small" style={{ fontSize: 'var(--t-md)' }}>
+          <h2 id="examples" class="h-sub">
             {tr('ask_examples')}
           </h2>
           <div class="chips">
