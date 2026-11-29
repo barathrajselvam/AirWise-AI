@@ -13,6 +13,6 @@
 # sign-in passwords and household details.
 [[redirects]]
   from = "/api/*"
-  to = "https://REPLACE-WITH-YOUR-RENDER-URL.onrender.com/api/:splat"
+  to = "https://airwise-ai-t9nd.onrender.com/api/:splat"
   status = 200
   force = true
